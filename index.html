@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CuppaCount — Cafe Inventory & Supplier Tracker</title>
+  <meta name="description" content="CuppaCount — Cloud-backed Cafe Inventory & Supplier Tracking SaaS" />
+  <title>CuppaCount — Cafe Inventory &amp; Supplier Tracker</title>
   <link rel="stylesheet" href="style.css" />
   <!-- Zero-build CDN dependencies -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -16,49 +17,50 @@
   <section id="auth-view" class="auth-screen">
     <div class="auth-card">
       <div class="auth-brand">
-        <div class="brand-mark">☕</div>
+        <div class="brand-mark" aria-hidden="true">☕</div>
         <h1>CuppaCount</h1>
-        <p>Cloud Cafe Inventory &amp; Supplier Tracker</p>
+        <p>Cafe Inventory &amp; Supplier Tracker</p>
       </div>
 
-      <div id="config-warning" class="alert alert-warning hidden">
-        <strong>Supabase Keys Not Set:</strong> Open <code>app.js</code> and paste your Supabase <strong>Project URL</strong> and <strong>Publishable/Anon Key</strong> at the top of the file.
+      <div id="config-warning" class="alert alert-warning hidden" role="alert">
+        <strong>Supabase Keys Not Set:</strong> Open <code>app.js</code> and paste your Supabase
+        <strong>Project URL</strong> and <strong>Publishable/Anon Key</strong> at the top of the file.
       </div>
 
-      <div class="auth-tabs">
-        <button type="button" class="auth-tab active" data-auth-mode="login">Log In</button>
-        <button type="button" class="auth-tab" data-auth-mode="signup">Sign Up</button>
+      <div class="auth-tabs" role="tablist" aria-label="Authentication Mode">
+        <button type="button" class="auth-tab active" data-auth-mode="login" role="tab" aria-selected="true">Log In</button>
+        <button type="button" class="auth-tab" data-auth-mode="signup" role="tab" aria-selected="false">Sign Up</button>
       </div>
 
       <form id="auth-form" class="auth-form">
         <div id="signup-fields" class="hidden">
           <div class="form-group">
             <label for="auth-fullname">Full Name</label>
-            <input type="text" id="auth-fullname" placeholder="e.g., Harold Norioste" />
+            <input type="text" id="auth-fullname" autocomplete="name" placeholder="e.g., Harold Norioste" />
           </div>
           <div class="form-group">
             <label for="auth-cafename">Cafe / Business Name</label>
-            <input type="text" id="auth-cafename" placeholder="e.g., Bean &amp; Brew Cafe" />
+            <input type="text" id="auth-cafename" autocomplete="organization" placeholder="e.g., Bean &amp; Brew Cafe" />
           </div>
         </div>
 
         <div class="form-group">
           <label for="auth-email">Email Address</label>
-          <input type="email" id="auth-email" required placeholder="owner@yourcafe.ph" />
+          <input type="email" id="auth-email" required autocomplete="email" placeholder="owner@yourcafe.ph" />
         </div>
 
         <div class="form-group">
           <label for="auth-password">Password</label>
-          <input type="password" id="auth-password" required minlength="6" placeholder="At least 6 characters" />
+          <input type="password" id="auth-password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters" />
         </div>
 
-        <div id="auth-error" class="alert alert-error hidden"></div>
+        <div id="auth-error" class="alert alert-error hidden" role="alert"></div>
 
         <button type="submit" id="auth-submit-btn" class="btn btn-primary btn-full">Log In</button>
       </form>
 
       <p class="auth-footnote">
-        Each account gets an isolated workspace with realistic starter cafe data.
+        Every account starts with a clean, private workspace isolated strictly to your business.
       </p>
     </div>
   </section>
@@ -68,39 +70,41 @@
 
     <!-- Top Horizontal Navigation Bar -->
     <header class="topbar">
-      <div class="topbar-left">
-        <div class="brand-inline">
-          <span class="brand-icon">☕</span>
-          <div>
-            <div class="brand-title">CuppaCount</div>
-            <div id="header-cafe-name" class="brand-sub">My Cafe Workspace</div>
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <div class="brand-inline">
+            <div class="brand-icon-badge" aria-hidden="true">☕</div>
+            <div>
+              <div class="brand-title">CuppaCount</div>
+              <div id="header-cafe-name" class="brand-sub">My Cafe Workspace</div>
+            </div>
           </div>
         </div>
-      </div>
 
-      <nav class="main-nav" aria-label="Primary Navigation">
-        <button class="nav-tab active" data-tab="dashboard">Dashboard</button>
-        <button class="nav-tab" data-tab="inventory">Inventory</button>
-        <button class="nav-tab" data-tab="reorder">
-          Reorder <span id="nav-reorder-badge" class="nav-badge hidden">0</span>
-        </button>
-        <button class="nav-tab" data-tab="history">History</button>
-        <button class="nav-tab" data-tab="suppliers">Suppliers</button>
-      </nav>
+        <nav class="main-nav" aria-label="Primary Navigation">
+          <button type="button" class="nav-tab active" data-tab="dashboard">Dashboard</button>
+          <button type="button" class="nav-tab" data-tab="inventory">Inventory</button>
+          <button type="button" class="nav-tab" data-tab="reorder">
+            Reorder <span id="nav-reorder-badge" class="nav-badge hidden">0</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="history">History</button>
+          <button type="button" class="nav-tab" data-tab="suppliers">Suppliers</button>
+        </nav>
 
-      <div class="topbar-right">
-        <button type="button" id="calc-toggle-btn" class="btn btn-ghost btn-icon" title="Quick Calculator">
-          🧮 <span>Calc</span>
-        </button>
-        <div class="user-pill" id="header-user-name">User</div>
-        <button type="button" id="logout-btn" class="btn btn-outline btn-sm">Logout</button>
+        <div class="topbar-right">
+          <button type="button" id="calc-toggle-btn" class="btn btn-ghost btn-sm calc-trigger" title="Open Quick Calculator" aria-label="Toggle Quick Calculator">
+            🧮 <span>Calc</span>
+          </button>
+          <div class="user-pill" id="header-user-name">User</div>
+          <button type="button" id="logout-btn" class="btn btn-outline btn-sm">Logout</button>
+        </div>
       </div>
     </header>
 
     <!-- Global Loading & Error Bar -->
-    <div id="global-loader" class="loading-bar hidden">Syncing with Supabase...</div>
+    <div id="global-loader" class="loading-bar hidden" aria-live="polite">Syncing with Supabase...</div>
     <div id="global-error" class="container hidden">
-      <div class="alert alert-error" id="global-error-text"></div>
+      <div class="alert alert-error" id="global-error-text" role="alert"></div>
     </div>
 
     <main class="container main-content">
@@ -109,53 +113,108 @@
       <section id="tab-dashboard" class="tab-panel active">
         <div class="page-header">
           <div>
-            <h2>Inventory Valuation Dashboard</h2>
+            <h2>Inventory Valuation</h2>
             <p class="muted">Live stock value, expiry risk, and restock pipeline in Philippine Peso (₱).</p>
           </div>
-          <button type="button" id="refresh-data-btn" class="btn btn-outline btn-sm">↻ Refresh Data</button>
+          <button type="button" id="refresh-data-btn" class="btn btn-outline btn-sm">↻ Refresh</button>
         </div>
 
+        <!-- 1–2–3 Quick Start Checklist (shown until workspace steps are completed or dismissed) -->
+        <section id="quickstart-card" class="quickstart-card hidden" aria-label="Quick Start Checklist">
+          <div class="quickstart-header">
+            <div>
+              <h3>Get your workspace ready in 3 steps</h3>
+              <p>Start fresh with your own cafe records, or load sample data to preview the charts.</p>
+            </div>
+            <div class="quickstart-actions">
+              <button type="button" id="load-sample-btn-dash" class="btn btn-secondary btn-sm">Load Sample Cafe Data</button>
+              <button type="button" id="dismiss-quickstart-btn" class="btn btn-ghost btn-sm">Dismiss</button>
+            </div>
+          </div>
+
+          <div class="quickstart-steps">
+            <div id="qs-step-supplier" class="quickstart-step">
+              <div class="step-num" aria-hidden="true">1</div>
+              <div class="step-body">
+                <div class="step-title">Add your first Supplier</div>
+                <div class="step-desc">Save contact info, delivery lead time, and pricing notes.</div>
+                <button type="button" class="btn-link step-action" data-qs-action="add-supplier">+ Add Supplier</button>
+              </div>
+            </div>
+
+            <div id="qs-step-item" class="quickstart-step">
+              <div class="step-num" aria-hidden="true">2</div>
+              <div class="step-body">
+                <div class="step-title">Add your first Inventory Item</div>
+                <div class="step-desc">Track stock level, unit cost (₱), threshold, and expiry.</div>
+                <button type="button" class="btn-link step-action" data-qs-action="add-item">+ Add Item</button>
+              </div>
+            </div>
+
+            <div id="qs-step-reorder" class="quickstart-step">
+              <div class="step-num" aria-hidden="true">3</div>
+              <div class="step-body">
+                <div class="step-title">Create &amp; Deliver a Reorder</div>
+                <div class="step-desc">Move Pending → OTW → Delivered to auto-update stock.</div>
+                <button type="button" class="btn-link step-action" data-qs-action="new-reorder">+ New Reorder</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Inventory Valuation KPIs -->
         <div class="kpi-grid">
-          <div class="kpi-card kpi-primary">
-            <span class="kpi-label">Total On-Hand Inventory Value</span>
-            <strong id="kpi-onhand-value" class="kpi-value">₱0.00</strong>
+          <div class="kpi-card">
+            <span class="kpi-label">Total On-Hand Value</span>
+            <strong id="kpi-onhand-value" class="kpi-value tone-accent">₱0.00</strong>
             <span class="kpi-sub">SUM(current_stock × unit_cost)</span>
           </div>
-          <div class="kpi-card kpi-danger">
-            <span class="kpi-label">Expiring / At-Risk Stock Value</span>
-            <strong id="kpi-atrisk-value" class="kpi-value">₱0.00</strong>
+          <div class="kpi-card">
+            <span class="kpi-label">Expiring / At-Risk Value</span>
+            <strong id="kpi-atrisk-value" class="kpi-value tone-danger">₱0.00</strong>
             <span id="kpi-atrisk-sub" class="kpi-sub">0 items expiring ≤7d or expired</span>
           </div>
-          <div class="kpi-card kpi-amber">
-            <span class="kpi-label">Pending / OTW Reorder Value</span>
-            <strong id="kpi-reorder-value" class="kpi-value">₱0.00</strong>
+          <div class="kpi-card">
+            <span class="kpi-label">Pending / OTW Reorders</span>
+            <strong id="kpi-reorder-value" class="kpi-value tone-amber">₱0.00</strong>
             <span id="kpi-reorder-sub" class="kpi-sub">0 active restock orders</span>
           </div>
-          <div class="kpi-card kpi-neutral">
-            <span class="kpi-label">Low / Out-of-Stock Items</span>
+          <div class="kpi-card">
+            <span class="kpi-label">Low / Out-of-Stock</span>
             <strong id="kpi-lowstock-count" class="kpi-value">0</strong>
             <span id="kpi-lowstock-sub" class="kpi-sub">Needs reorder attention</span>
           </div>
         </div>
 
+        <!-- Live Chart.js Visualizations with Clean Empty States -->
         <div class="charts-grid">
           <div class="card">
             <div class="card-header">
-              <h3>On-Hand Inventory Value by Category</h3>
+              <h3>On-Hand Value by Category</h3>
               <span class="badge badge-neutral">Live Stock (₱)</span>
             </div>
             <div class="chart-wrap">
               <canvas id="category-pie-chart"></canvas>
+              <div id="pie-chart-empty" class="chart-empty hidden">
+                <div class="chart-empty-icon" aria-hidden="true">◔</div>
+                <strong>No inventory value yet</strong>
+                <p>Add inventory items to see how stock value splits across Coffee, Tea, Milk Tea, and Packaging.</p>
+              </div>
             </div>
           </div>
 
           <div class="card">
             <div class="card-header">
-              <h3>Inventory Value vs. Monthly Restock Spend</h3>
-              <span class="badge badge-neutral">PHP (₱)</span>
+              <h3>Inventory Value vs. Restock Spend</h3>
+              <span class="badge badge-neutral">Last 4 Months (₱)</span>
             </div>
             <div class="chart-wrap">
               <canvas id="spend-bar-chart"></canvas>
+              <div id="bar-chart-empty" class="chart-empty hidden">
+                <div class="chart-empty-icon" aria-hidden="true">▤</div>
+                <strong>No valuation or restock history yet</strong>
+                <p>Mark a reorder as Delivered or add stocked items to compare monthly spend against on-hand value.</p>
+              </div>
             </div>
           </div>
         </div>
@@ -165,18 +224,20 @@
       <section id="tab-inventory" class="tab-panel">
         <div class="page-header">
           <div>
-            <h2>Cafe Inventory</h2>
-            <p class="muted">Click any item row to inspect supplier details and send a restock order.</p>
+            <h2>Inventory</h2>
+            <p class="muted">Click any item row to view supplier contact details and send a restock order.</p>
           </div>
           <div class="action-group">
             <button type="button" id="open-import-btn" class="btn btn-outline">⬆ Import CSV</button>
 
             <div class="dropdown">
-              <button type="button" id="export-menu-btn" class="btn btn-outline">⬇ Download / Export ▾</button>
-              <div id="export-menu" class="dropdown-menu hidden">
-                <button type="button" data-export="xlsx">📊 Export Excel (.xlsx)</button>
-                <button type="button" data-export="csv">📄 Export CSV (.csv)</button>
-                <button type="button" data-export="print">🖨️ Printable Report / PDF</button>
+              <button type="button" id="export-menu-btn" class="btn btn-outline" aria-haspopup="menu" aria-expanded="false">
+                ⬇ Download / Export ▾
+              </button>
+              <div id="export-menu" class="dropdown-menu hidden" role="menu">
+                <button type="button" data-export="xlsx" role="menuitem">📊 Excel (.xlsx)</button>
+                <button type="button" data-export="csv" role="menuitem">📄 CSV (.csv)</button>
+                <button type="button" data-export="print" role="menuitem">🖨️ Printable Report / PDF</button>
               </div>
             </div>
 
@@ -185,24 +246,24 @@
         </div>
 
         <!-- Category Sub-Tabs -->
-        <div class="category-tabs" id="category-tabs">
-          <button class="cat-tab active" data-category="All">All Categories</button>
-          <button class="cat-tab" data-category="Coffee (Cafe)">☕ Coffee (Cafe)</button>
-          <button class="cat-tab" data-category="Tea">🍵 Tea</button>
-          <button class="cat-tab" data-category="Milk Tea">🧋 Milk Tea</button>
-          <button class="cat-tab" data-category="Shared / Packaging">🥤 Shared / Packaging</button>
+        <div class="category-tabs" id="category-tabs" role="tablist" aria-label="Inventory Categories">
+          <button type="button" class="cat-tab active" data-category="All" role="tab">All Categories</button>
+          <button type="button" class="cat-tab" data-category="Coffee (Cafe)" role="tab">Coffee (Cafe)</button>
+          <button type="button" class="cat-tab" data-category="Tea" role="tab">Tea</button>
+          <button type="button" class="cat-tab" data-category="Milk Tea" role="tab">Milk Tea</button>
+          <button type="button" class="cat-tab" data-category="Shared / Packaging" role="tab">Shared / Packaging</button>
         </div>
 
         <!-- Search & Expiry Filter -->
         <div class="toolbar">
-          <input type="search" id="inventory-search" class="search-input" placeholder="Search item name, unit, or supplier..." />
+          <input type="search" id="inventory-search" class="search-input" placeholder="Search item name, unit, or supplier..." aria-label="Search inventory" />
           <label class="toggle-chip">
             <input type="checkbox" id="filter-expiring" />
             <span>Expiring Soon / Expired Only</span>
           </label>
         </div>
 
-        <!-- Categorized Inventory Container -->
+        <!-- Categorized Inventory Tables / Empty State -->
         <div id="inventory-container"></div>
       </section>
 
@@ -210,9 +271,10 @@
       <section id="tab-reorder" class="tab-panel">
         <div class="page-header">
           <div>
-            <h2>Restock Reorder Pipeline</h2>
-            <p class="muted">Stock only increments in Supabase and logs to History when marked <strong>Delivered</strong>.</p>
+            <h2>Reorder Pipeline</h2>
+            <p class="muted">Stock only increments and writes to History when an order is marked <strong>Delivered</strong>.</p>
           </div>
+          <button type="button" id="new-reorder-btn" class="btn btn-primary">+ New Reorder</button>
         </div>
 
         <div class="pipeline-summary" id="reorder-summary"></div>
@@ -224,18 +286,18 @@
         <div class="page-header">
           <div>
             <h2>Monthly Activity History</h2>
-            <p class="muted">Audit log of delivered restocks, manual adjustments, and discarded spoilage.</p>
+            <p class="muted">Audit trail of delivered restocks, stock adjustments, and discarded spoilage.</p>
           </div>
         </div>
 
         <div class="history-top-bar">
-          <div class="kpi-card kpi-primary history-kpi">
+          <div class="kpi-card">
             <span class="kpi-label" id="history-month-label">Total Inventory Investment This Month</span>
-            <strong id="history-total-investment" class="kpi-value">₱0.00</strong>
+            <strong id="history-total-investment" class="kpi-value tone-accent">₱0.00</strong>
             <span id="history-breakdown" class="kpi-sub">Restocks: ₱0.00 • Spoilage Loss: ₱0.00</span>
           </div>
 
-          <div class="history-filters card">
+          <div class="card history-filters">
             <div class="form-group">
               <label for="history-month-filter">Filter by Month</label>
               <select id="history-month-filter"></select>
@@ -252,7 +314,7 @@
           </div>
         </div>
 
-        <div class="card table-card">
+        <div id="history-table-card" class="card table-card">
           <div class="table-responsive">
             <table class="data-table">
               <thead>
@@ -260,25 +322,25 @@
                   <th>Date &amp; Time</th>
                   <th>Item</th>
                   <th>Action</th>
-                  <th>Qty Change</th>
-                  <th>Unit Cost</th>
-                  <th>Total Impact</th>
+                  <th class="num">Qty Change</th>
+                  <th class="num">Unit Cost</th>
+                  <th class="num">Total Impact</th>
                   <th>Notes</th>
                 </tr>
               </thead>
               <tbody id="history-tbody"></tbody>
             </table>
           </div>
-          <div id="history-empty" class="empty-state hidden">No activity records match the selected filter.</div>
         </div>
+        <div id="history-empty" class="empty-state hidden">No activity records match the selected filter.</div>
       </section>
 
       <!-- ========== TAB 5: SUPPLIERS DIRECTORY ========== -->
       <section id="tab-suppliers" class="tab-panel">
         <div class="page-header">
           <div>
-            <h2>Supplier Directory</h2>
-            <p class="muted">Manage vendor contacts, delivery lead times, unit pricing notes, and linked stock items.</p>
+            <h2>Suppliers</h2>
+            <p class="muted">Vendor contacts, lead times, pricing notes, and linked inventory items.</p>
           </div>
           <button type="button" id="add-supplier-btn" class="btn btn-primary">+ Add Supplier</button>
         </div>
@@ -292,9 +354,9 @@
   <!-- ================= MODALS ================= -->
 
   <!-- Welcome Pop-Up Modal -->
-  <div id="welcome-modal" class="modal-backdrop hidden">
+  <div id="welcome-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
     <div class="modal modal-sm welcome-card">
-      <div class="welcome-emoji">☕</div>
+      <div class="welcome-icon" aria-hidden="true">☕</div>
       <h2 id="welcome-title">Welcome to CuppaCount!</h2>
       <p id="welcome-subtitle" class="muted">Your cafe inventory workspace is synced and ready.</p>
       <button type="button" id="welcome-continue-btn" class="btn btn-primary btn-full">Continue to Dashboard</button>
@@ -302,15 +364,15 @@
     </div>
   </div>
 
-  <!-- Clickable Item Detail & Reorder Modal -->
-  <div id="item-detail-modal" class="modal-backdrop hidden">
+  <!-- Clickable Item Detail & Quick Reorder Modal -->
+  <div id="item-detail-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="detail-item-name">
     <div class="modal">
       <div class="modal-header">
         <div>
           <h3 id="detail-item-name">Item Name</h3>
           <span id="detail-item-category" class="badge badge-neutral">Category</span>
         </div>
-        <button type="button" class="modal-close" data-close-modal="item-detail-modal">&times;</button>
+        <button type="button" class="modal-close" data-close-modal="item-detail-modal" aria-label="Close modal">&times;</button>
       </div>
       <div class="modal-body">
         <div class="detail-grid">
@@ -333,7 +395,7 @@
         </div>
 
         <div class="supplier-info-box">
-          <h4>Assigned Supplier Details</h4>
+          <h4>Assigned Supplier</h4>
           <p><strong id="detail-supplier-name">No supplier assigned</strong></p>
           <p id="detail-supplier-contact" class="muted"></p>
           <p id="detail-supplier-address" class="muted"></p>
@@ -341,32 +403,77 @@
         </div>
 
         <div class="reorder-box">
-          <h4>Quick Send to Reorder</h4>
+          <h4>Send to Reorder</h4>
           <div class="form-row">
             <div class="form-group">
-              <label for="detail-reorder-qty">Recommended Reorder Qty (<span id="detail-reorder-unit">units</span>)</label>
-              <input type="number" id="detail-reorder-qty" min="0.01" step="any" />
+              <label for="detail-reorder-qty">Order Qty (<span id="detail-reorder-unit">units</span>)</label>
+              <input type="number" id="detail-reorder-qty" min="0.01" step="any" placeholder="e.g., 10" />
             </div>
             <div class="form-group">
-              <label>Auto-Calculated Total Reorder Cost</label>
+              <label>Estimated Reorder Cost</label>
               <div id="detail-reorder-total" class="calc-total-display">₱0.00</div>
             </div>
           </div>
+          <div id="detail-reorder-error" class="inline-error hidden" role="alert"></div>
         </div>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-outline" data-close-modal="item-detail-modal">Close</button>
-        <button type="button" id="send-to-reorder-btn" class="btn btn-primary">📦 Send to Reorder</button>
+        <button type="button" id="send-to-reorder-btn" class="btn btn-primary">Send to Reorder</button>
       </div>
     </div>
   </div>
 
+  <!-- Create New Reorder Modal (From Reorder Tab or Quick Start) -->
+  <div id="new-reorder-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="new-reorder-modal-title">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <div>
+          <h3 id="new-reorder-modal-title">New Reorder</h3>
+          <p class="muted" style="font-size:0.8rem;">Starts as Pending — stock updates only when Delivered.</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="new-reorder-modal" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="new-reorder-form">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="new-reorder-item">Select Inventory Item *</label>
+            <select id="new-reorder-item" required></select>
+          </div>
+          <div class="form-group">
+            <label for="new-reorder-supplier-preview">Assigned Supplier</label>
+            <input type="text" id="new-reorder-supplier-preview" readonly placeholder="—" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="new-reorder-unit-cost">Unit Cost (₱)</label>
+              <input type="text" id="new-reorder-unit-cost" readonly placeholder="₱0.00" />
+            </div>
+            <div class="form-group">
+              <label for="new-reorder-qty">Order Qty (<span id="new-reorder-unit-label">units</span>) *</label>
+              <input type="number" id="new-reorder-qty" min="0.01" step="any" required placeholder="e.g., 10" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Total Reorder Cost</label>
+            <div id="new-reorder-total" class="calc-total-display">₱0.00</div>
+          </div>
+          <div id="new-reorder-error" class="inline-error hidden" role="alert"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="new-reorder-modal">Cancel</button>
+          <button type="submit" id="new-reorder-submit-btn" class="btn btn-primary">Create Pending Order</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Add / Edit Inventory Item Modal -->
-  <div id="item-form-modal" class="modal-backdrop hidden">
+  <div id="item-form-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="item-form-title">
     <div class="modal">
       <div class="modal-header">
         <h3 id="item-form-title">Add Inventory Item</h3>
-        <button type="button" class="modal-close" data-close-modal="item-form-modal">&times;</button>
+        <button type="button" class="modal-close" data-close-modal="item-form-modal" aria-label="Close modal">&times;</button>
       </div>
       <form id="item-form">
         <input type="hidden" id="item-id" />
@@ -393,7 +500,7 @@
           <div class="form-row">
             <div class="form-group">
               <label for="item-stock">Current Stock *</label>
-              <input type="number" id="item-stock" min="0" step="any" required />
+              <input type="number" id="item-stock" min="0" step="any" required placeholder="0" />
             </div>
             <div class="form-group">
               <label for="item-unit">Unit *</label>
@@ -402,24 +509,26 @@
           </div>
           <div class="form-row">
             <div class="form-group">
-              <label for="item-threshold">Reorder Threshold *</label>
-              <input type="number" id="item-threshold" min="0" step="any" required />
+              <label for="item-threshold">Low-Stock Threshold *</label>
+              <input type="number" id="item-threshold" min="0" step="any" required placeholder="e.g., 5" />
             </div>
             <div class="form-group">
               <label for="item-rec-qty">Recommended Reorder Qty *</label>
-              <input type="number" id="item-rec-qty" min="0.01" step="any" required />
+              <input type="number" id="item-rec-qty" min="0.01" step="any" required placeholder="e.g., 10" />
             </div>
           </div>
           <div class="form-row">
             <div class="form-group">
               <label for="item-cost">Unit Cost (₱) *</label>
-              <input type="number" id="item-cost" min="0" step="0.01" required />
+              <input type="number" id="item-cost" min="0" step="0.01" required placeholder="e.g., 680.00" />
             </div>
             <div class="form-group">
-              <label for="item-expiry">Expiry Date (leave blank for N/A)</label>
+              <label for="item-expiry">Expiry Date</label>
               <input type="date" id="item-expiry" />
+              <span class="form-hint">Leave blank for N/A (e.g., cups, lids, straws)</span>
             </div>
           </div>
+          <div id="item-form-error" class="inline-error hidden" role="alert"></div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-outline" data-close-modal="item-form-modal">Cancel</button>
@@ -430,17 +539,17 @@
   </div>
 
   <!-- Log Spoilage / Discard Modal -->
-  <div id="spoilage-modal" class="modal-backdrop hidden">
+  <div id="spoilage-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="spoilage-modal-title">
     <div class="modal modal-sm">
       <div class="modal-header">
-        <h3>Log Spoilage / Discard</h3>
-        <button type="button" class="modal-close" data-close-modal="spoilage-modal">&times;</button>
+        <h3 id="spoilage-modal-title">Log Spoilage / Discard</h3>
+        <button type="button" class="modal-close" data-close-modal="spoilage-modal" aria-label="Close modal">&times;</button>
       </div>
       <form id="spoilage-form">
         <input type="hidden" id="spoilage-item-id" />
         <div class="modal-body">
-          <p>Item: <strong id="spoilage-item-name"></strong></p>
-          <p class="muted">Available stock: <span id="spoilage-max-stock"></span></p>
+          <p style="margin-bottom:4px;">Item: <strong id="spoilage-item-name"></strong></p>
+          <p class="muted" style="margin-bottom:14px;">Available stock: <span id="spoilage-max-stock"></span></p>
           <div class="form-group">
             <label for="spoilage-qty">Quantity to Discard *</label>
             <input type="number" id="spoilage-qty" min="0.01" step="any" required />
@@ -449,38 +558,40 @@
             <label for="spoilage-notes">Reason / Notes</label>
             <input type="text" id="spoilage-notes" placeholder="e.g., Expired batch discarded" />
           </div>
-          <div class="alert alert-warning">
-            Estimated Spoilage Cost: <strong id="spoilage-cost-preview">₱0.00</strong>
+          <div class="alert alert-warning" style="margin-bottom:0;">
+            Estimated Spoilage Loss: <strong id="spoilage-cost-preview" class="num">₱0.00</strong>
           </div>
+          <div id="spoilage-error" class="inline-error hidden" role="alert"></div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-outline" data-close-modal="spoilage-modal">Cancel</button>
-          <button type="submit" class="btn btn-danger">Confirm Discard</button>
+          <button type="submit" class="btn btn-danger-solid">Confirm Discard</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Stock Adjustment Modal -->
-  <div id="adjust-modal" class="modal-backdrop hidden">
+  <!-- Manual Stock Adjustment Modal -->
+  <div id="adjust-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="adjust-modal-title">
     <div class="modal modal-sm">
       <div class="modal-header">
-        <h3>Manual Stock Adjustment</h3>
-        <button type="button" class="modal-close" data-close-modal="adjust-modal">&times;</button>
+        <h3 id="adjust-modal-title">Adjust Stock Count</h3>
+        <button type="button" class="modal-close" data-close-modal="adjust-modal" aria-label="Close modal">&times;</button>
       </div>
       <form id="adjust-form">
         <input type="hidden" id="adjust-item-id" />
         <div class="modal-body">
-          <p>Item: <strong id="adjust-item-name"></strong></p>
-          <p class="muted">Current stock: <span id="adjust-current-stock"></span></p>
+          <p style="margin-bottom:4px;">Item: <strong id="adjust-item-name"></strong></p>
+          <p class="muted" style="margin-bottom:14px;">Current stock: <span id="adjust-current-stock"></span></p>
           <div class="form-group">
             <label for="adjust-new-stock">New Actual Stock Count *</label>
             <input type="number" id="adjust-new-stock" min="0" step="any" required />
           </div>
           <div class="form-group">
             <label for="adjust-notes">Adjustment Note *</label>
-            <input type="text" id="adjust-notes" required placeholder="e.g., End-of-day bar inventory count" />
+            <input type="text" id="adjust-notes" required placeholder="e.g., End-of-day physical count" />
           </div>
+          <div id="adjust-error" class="inline-error hidden" role="alert"></div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-outline" data-close-modal="adjust-modal">Cancel</button>
@@ -491,11 +602,11 @@
   </div>
 
   <!-- Add / Edit Supplier Modal -->
-  <div id="supplier-form-modal" class="modal-backdrop hidden">
+  <div id="supplier-form-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="supplier-form-title">
     <div class="modal">
       <div class="modal-header">
         <h3 id="supplier-form-title">Add Supplier</h3>
-        <button type="button" class="modal-close" data-close-modal="supplier-form-modal">&times;</button>
+        <button type="button" class="modal-close" data-close-modal="supplier-form-modal" aria-label="Close modal">&times;</button>
       </div>
       <form id="supplier-form">
         <input type="hidden" id="supplier-id" />
@@ -530,34 +641,38 @@
           </div>
           <div class="form-group">
             <label for="supplier-pricing">Unit Pricing &amp; Delivery Notes</label>
-            <textarea id="supplier-pricing" rows="2" placeholder="e.g., Beans ₱680/kg, min 5kg order"></textarea>
+            <textarea id="supplier-pricing" rows="2" placeholder="e.g., Arabica beans ₱680/kg, minimum 5kg order"></textarea>
           </div>
+          <div id="supplier-form-error" class="inline-error hidden" role="alert"></div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-outline" data-close-modal="supplier-form-modal">Cancel</button>
-          <button type="submit" class="btn btn-primary">Save Supplier</button>
+          <button type="submit" id="supplier-save-btn" class="btn btn-primary">Save Supplier</button>
         </div>
       </form>
     </div>
   </div>
 
   <!-- CSV Bulk Import Modal -->
-  <div id="csv-import-modal" class="modal-backdrop hidden">
+  <div id="csv-import-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="csv-import-title">
     <div class="modal modal-sm">
       <div class="modal-header">
-        <h3>Bulk Import Inventory (CSV)</h3>
-        <button type="button" class="modal-close" data-close-modal="csv-import-modal">&times;</button>
+        <h3 id="csv-import-title">Import Inventory (CSV)</h3>
+        <button type="button" class="modal-close" data-close-modal="csv-import-modal" aria-label="Close modal">&times;</button>
       </div>
       <div class="modal-body">
-        <p class="muted">Upload a <code>.csv</code> file with columns: <code>name,category,current_stock,unit,reorder_threshold,recommended_reorder_qty,unit_cost,expiry_date</code></p>
-        <button type="button" id="download-csv-template-btn" class="btn btn-outline btn-sm" style="margin-bottom: 12px;">
+        <p class="muted" style="margin-bottom:12px;">
+          Upload a <code>.csv</code> file with columns:
+          <code>name,category,current_stock,unit,reorder_threshold,recommended_reorder_qty,unit_cost,expiry_date</code>
+        </p>
+        <button type="button" id="download-csv-template-btn" class="btn btn-outline btn-sm" style="margin-bottom:14px;">
           ⬇ Download CSV Template
         </button>
         <div class="form-group">
           <label for="csv-file-input">Choose CSV File</label>
           <input type="file" id="csv-file-input" accept=".csv,text/csv" />
         </div>
-        <div id="csv-import-status" class="alert alert-warning hidden"></div>
+        <div id="csv-import-status" class="alert alert-warning hidden" role="alert" style="margin-top:12px;margin-bottom:0;"></div>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-outline" data-close-modal="csv-import-modal">Close</button>
@@ -569,8 +684,8 @@
   <!-- ================= FLOATING DRAGGABLE CALCULATOR ================= -->
   <aside id="calc-widget" class="calc-widget hidden" aria-label="Quick Calculator">
     <div id="calc-drag-handle" class="calc-header">
-      <span>🧮 Quick Calculator</span>
-      <button type="button" id="calc-close-btn" class="calc-close">&times;</button>
+      <span>Quick Calculator</span>
+      <button type="button" id="calc-close-btn" class="calc-close" aria-label="Close calculator">&times;</button>
     </div>
     <div class="calc-screen">
       <div id="calc-expr" class="calc-expr"></div>
@@ -604,7 +719,7 @@
   </aside>
 
   <!-- Toast Container -->
-  <div id="toast-container" class="toast-container"></div>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
   <!-- Print-Only Inventory Report -->
   <section id="print-report" class="print-only"></section>
